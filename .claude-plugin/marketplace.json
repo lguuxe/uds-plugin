@@ -8,7 +8,7 @@
   "plugins": [
     {
       "name": "uds",
-      "source": ".",
+      "source": "./plugins/uds",
       "description": "UDS(U+ Design System) 전용 Claude Code 플러그인. Figma MCP 연동 + UDS 디자인 규칙 + 전용 에이전트 포함.",
       "version": "2.0.0",
       "category": "design",
