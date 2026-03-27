@@ -1,0 +1,4 @@
+marketplace/app/
+marketplace/.env
+node_modules/
+.DS_Store
