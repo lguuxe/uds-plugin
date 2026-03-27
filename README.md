@@ -2,18 +2,14 @@
 
 UDS(U+ Design System) 전용 Claude Code 플러그인.
 
-## 설치 (권장: Skill Marketplace)
+## 설치
 
-### 1단계: Marketplace에서 설치
-
-Skill Marketplace(`http://your-marketplace-url:3000`)에 접속하여 "UDS"를 검색하고, 아래 명령어를 Claude Code에서 실행하세요:
+Claude Code에서 아래 명령어를 실행하세요:
 
 ```
 /plugin marketplace add hjmolla/uds-plugin
 /plugin install uds
 ```
-
-### 2단계: Figma 연동
 
 Figma MCP 서버가 자동으로 구성됩니다. 최초 1회 Figma OAuth 인증이 필요합니다.
 
