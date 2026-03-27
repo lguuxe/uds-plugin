@@ -1,0 +1,18 @@
+{
+  "name": "uds-plugin",
+  "description": "UDS(U+ Design System) Claude Code 플러그인 마켓플레이스",
+  "owner": {
+    "name": "LG U+ UX Team",
+    "url": "https://github.com/hjmolla"
+  },
+  "plugins": [
+    {
+      "name": "uds",
+      "source": ".",
+      "description": "UDS(U+ Design System) 전용 Claude Code 플러그인. Figma MCP 연동 + UDS 디자인 규칙 + 전용 에이전트 포함.",
+      "version": "2.0.0",
+      "category": "design",
+      "keywords": ["figma", "design-system", "uds", "uplus", "design-tokens"]
+    }
+  ]
+}
