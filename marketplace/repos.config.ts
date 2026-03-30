@@ -2,9 +2,9 @@ import type { SkillRepository } from './types';
 
 export const repositories: SkillRepository[] = [
   {
-    id: 'github:hjmolla-uds-plugin',
+    id: 'github:lguuxe-uds-plugin',
     provider: 'github',
-    owner: 'hjmolla',
+    owner: 'lguuxe',
     repo: 'uds-plugin',
     branch: 'main',
     displayName: 'UDS Design System Plugin',

@@ -7,7 +7,7 @@ UDS(U+ Design System) 전용 Claude Code 플러그인.
 Claude Code에서 아래 명령어를 실행하세요:
 
 ```
-/plugin marketplace add hjmolla/uds-plugin
+/plugin marketplace add lguuxe/uds-plugin
 /plugin install uds
 ```
 
@@ -16,7 +16,7 @@ Figma MCP 서버가 자동으로 구성됩니다. 최초 1회 Figma OAuth 인증
 ## 대안: 로컬 설치
 
 ```bash
-git clone https://github.com/hjmolla/uds-plugin.git
+git clone https://github.com/lguuxe/uds-plugin.git
 claude --plugin-dir ./uds-plugin
 ```
 

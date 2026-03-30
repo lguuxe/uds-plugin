@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UDS Claude Code 플러그인 — 디자이너 가이드</title>
+<style>
+#cc-lec * { margin: 0; padding: 0; box-sizing: border-box; }
+#cc-lec {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 40px 20px 60px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  color: #1a1a1a;
+  line-height: 1.7;
+  font-size: 15px;
+}
+
+/* tag */
+#cc-lec .tag {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  color: #2d5be3;
+  background: #edf2ff;
+  padding: 4px 10px;
+  border-radius: 4px;
+  margin-bottom: 12px;
+}
+
+/* h1 */
+#cc-lec h1 {
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.3;
+  margin-bottom: 6px;
+}
+
+/* desc */
+#cc-lec .desc {
+  font-size: 15px;
+  color: #444;
+  margin-bottom: 28px;
+}
+
+/* h2 */
+#cc-lec h2 {
+  font-size: 20px;
+  font-weight: 700;
+  margin-top: 48px;
+  margin-bottom: 4px;
+  line-height: 1.3;
+}
+#cc-lec h2 + p { margin-top: 0; }
+#cc-lec .h2-num {
+  font-family: 'Courier New', monospace;
+  color: #2d5be3;
+  margin-right: 8px;
+}
+
+/* sub-title */
+#cc-lec .sub-title {
+  font-size: 14px;
+  font-weight: 700;
+  margin: 20px 0 6px;
+}
+
+/* p */
+#cc-lec p {
+  margin: 10px 0;
+  font-size: 15px;
+  color: #1a1a1a;
+}
+
+/* summary */
+#cc-lec .summary {
+  background: #f5f4f1;
+  border-radius: 8px;
+  padding: 20px 24px;
+  margin: 20px 0;
+}
+#cc-lec .summary p {
+  margin: 0 0 8px;
+  font-weight: 600;
+}
+#cc-lec .summary ul {
+  margin: 0;
+  padding-left: 20px;
+}
+#cc-lec .summary li {
+  margin-bottom: 4px;
+  font-size: 14px;
+  color: #444;
+}
+
+/* agenda */
+#cc-lec .agenda {
+  background: #fff;
+  border: 1px solid #e0ddd8;
+  border-radius: 8px;
+  overflow: hidden;
+  margin: 20px 0;
+}
+#cc-lec .agenda-item {
+  display: flex;
+  align-items: center;
+  padding: 12px 20px;
+  border-bottom: 1px solid #f0ede8;
+}
+#cc-lec .agenda-item:last-child { border-bottom: none; }
+#cc-lec .agenda-num {
+  font-family: 'Courier New', monospace;
+  color: #2d5be3;
+  font-weight: 700;
+  font-size: 14px;
+  margin-right: 12px;
+  min-width: 24px;
+}
+#cc-lec .agenda-title {
+  flex: 1;
+  font-size: 14px;
+  font-weight: 500;
+}
+#cc-lec .agenda-time {
+  font-size: 12px;
+  color: #888;
+  margin-left: 12px;
+}
+
+/* table */
+#cc-lec .table {
+  width: 100%;
+  border-spacing: 0;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid #e0ddd8;
+  margin: 12px 0 16px;
+  font-size: 14px;
+}
+#cc-lec .table th {
+  background: #f5f4f1;
+  text-align: left;
+  padding: 10px 14px;
+  font-weight: 600;
+  font-size: 13px;
+  border-bottom: 1px solid #e0ddd8;
+}
+#cc-lec .table td {
+  padding: 10px 14px;
+  background: #fff;
+  border-bottom: 1px solid #f0ede8;
+  vertical-align: top;
+}
+#cc-lec .table tr:last-child td { border-bottom: none; }
+
+/* code block */
+#cc-lec .code {
+  background: #1e1e2e;
+  border-radius: 8px;
+  padding: 16px 20px;
+  margin: 8px 0 16px;
+  font-family: 'Courier New', monospace;
+  font-size: 13.5px;
+  line-height: 1.7;
+  overflow-x: auto;
+  color: #cdd6f4;
+}
+#cc-lec .code .out { color: #a6e3a1; }
+#cc-lec .code .key { color: #89b4fa; }
+#cc-lec .code .cmd { color: #cdd6f4; }
+#cc-lec .code .c { color: #6c7086; }
+#cc-lec .code .str { color: #a6e3a1; }
+#cc-lec .code .p { color: #94e2d5; }
+
+/* point */
+#cc-lec .point {
+  background: #edf2ff;
+  color: #2d5be3;
+  border-radius: 8px;
+  padding: 14px 20px;
+  margin: 16px 0;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* note */
+#cc-lec .note {
+  background: #f5f4f1;
+  border-radius: 8px;
+  padding: 14px 20px;
+  margin: 12px 0;
+  font-size: 13px;
+  color: #444;
+  line-height: 1.6;
+}
+
+/* cards */
+#cc-lec .cards {
+  display: flex;
+  gap: 12px;
+  margin: 12px 0 16px;
+}
+#cc-lec .card {
+  flex: 1;
+  background: #f5f4f1;
+  border-radius: 8px;
+  padding: 18px 16px;
+}
+#cc-lec .card strong {
+  display: block;
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+#cc-lec .card span {
+  font-size: 13px;
+  color: #444;
+  line-height: 1.5;
+}
+
+/* steps */
+#cc-lec .steps {
+  margin: 12px 0;
+}
+#cc-lec .step {
+  padding: 8px 0;
+  font-size: 14px;
+  border-bottom: 1px solid #f0ede8;
+}
+#cc-lec .step:last-child { border-bottom: none; }
+#cc-lec .step-num {
+  font-weight: 700;
+  color: #2d5be3;
+  margin-right: 8px;
+}
+
+/* hr */
+#cc-lec hr {
+  border: none;
+  border-top: 1px solid #e0ddd8;
+  margin: 40px 0;
+}
+
+/* footer */
+#cc-lec .footer {
+  text-align: center;
+  font-size: 12px;
+  color: #888;
+  margin-top: 48px;
+  padding-top: 20px;
+  border-top: 1px solid #e0ddd8;
+}
+
+/* visual accent */
+#cc-lec .visual-block {
+  background: #f5f4f1;
+  border-radius: 8px;
+  padding: 20px 24px;
+  margin: 12px 0 16px;
+  font-family: 'Courier New', monospace;
+  font-size: 13px;
+  line-height: 1.8;
+  color: #444;
+  white-space: pre-line;
+}
+</style>
+</head>
+<body>
+<div id="cc-lec">
+
+<span class="tag">Claude Code Series</span>
+<h1>UDS 플러그인 디자이너 가이드</h1>
+<p class="desc">개발을 몰라도 괜찮습니다. 한국어로 말하면 Claude가 UDS 규칙에 맞게 Figma 화면을 만들어줍니다.</p>
+
+<div class="summary">
+  <p><strong>이 가이드에서 하는 것:</strong></p>
+  <ul>
+    <li>UDS Claude Code 플러그인 설치하기</li>
+    <li>자연어로 Figma 화면 생성하기</li>
+    <li>토큰(색상, 간격, 폰트 등) 바로 조회하기</li>
+    <li>자주 쓰는 요청 예시 모아보기</li>
+  </ul>
+</div>
+
+<div class="agenda">
+  <div class="agenda-item">
+    <span class="agenda-num">01</span>
+    <span class="agenda-title">이게 뭔가요?</span>
+    <span class="agenda-time">2분</span>
+  </div>
+  <div class="agenda-item">
+    <span class="agenda-num">02</span>
+    <span class="agenda-title">설치하기</span>
+    <span class="agenda-time">3분</span>
+  </div>
+  <div class="agenda-item">
+    <span class="agenda-num">03</span>
+    <span class="agenda-title">핵심 기능 3가지</span>
+    <span class="agenda-time">5분</span>
+  </div>
+  <div class="agenda-item">
+    <span class="agenda-num">04</span>
+    <span class="agenda-title">따라하기 — 첫 화면 만들기</span>
+    <span class="agenda-time">5분</span>
+  </div>
+  <div class="agenda-item">
+    <span class="agenda-num">05</span>
+    <span class="agenda-title">자주 쓰는 요청 모음</span>
+    <span class="agenda-time">참고</span>
+  </div>
+  <div class="agenda-item">
+    <span class="agenda-num">06</span>
+    <span class="agenda-title">알아두면 좋은 UDS 규칙</span>
+    <span class="agenda-time">참고</span>
+  </div>
+  <div class="agenda-item">
+    <span class="agenda-num">07</span>
+    <span class="agenda-title">문제가 생겼을 때</span>
+    <span class="agenda-time">참고</span>
+  </div>
+</div>
+
+<hr>
+
+<!-- ========== 01 ========== -->
+<h2><span class="h2-num">01</span> 이게 뭔가요?</h2>
+<p>UDS(U+ Design System) 전용 Claude Code 플러그인입니다.</p>
+
+<table class="table">
+  <tr><th>기존 방식</th><th>문제</th></tr>
+  <tr><td>Figma에서 컴포넌트를 하나씩 찾아 배치</td><td>시간이 오래 걸림</td></tr>
+  <tr><td>토큰 값을 가이드 문서에서 검색</td><td>문서가 길고 찾기 어려움</td></tr>
+  <tr><td>화면 구조를 매번 수동으로 잡기</td><td>간격, 배경색 등 실수 발생</td></tr>
+</table>
+
+<p class="sub-title">플러그인이 해결하는 것</p>
+<div class="cards">
+  <div class="card">
+    <strong>자연어로 화면 생성</strong>
+    <span>"회원가입 폼 만들어줘"라고 말하면 UDS 규칙에 맞는 화면이 Figma에 생성됩니다.</span>
+  </div>
+  <div class="card">
+    <strong>토큰 즉시 조회</strong>
+    <span>"CTA 배경색 뭐야?"라고 물으면 토큰명과 값을 바로 알려줍니다.</span>
+  </div>
+  <div class="card">
+    <strong>자동 규칙 적용</strong>
+    <span>간격, 배경, 모서리 등 UDS 규칙을 Claude가 자동으로 맞춰줍니다.</span>
+  </div>
+</div>
+
+<p class="sub-title">준비물</p>
+<table class="table">
+  <tr><th>항목</th><th>설명</th></tr>
+  <tr><td>Claude Code</td><td>Anthropic의 AI 도구 — Mac/Windows 앱, 웹, VS Code 확장 모두 가능</td></tr>
+  <tr><td>Figma 유료 플랜</td><td>Full 시트 또는 Dev 시트 (Figma에 쓰기 기능에 필요)</td></tr>
+  <tr><td>Figma 인증</td><td>최초 1회만 — 설치 과정에서 자동 안내됨</td></tr>
+</table>
+
+<hr>
+
+<!-- ========== 02 ========== -->
+<h2><span class="h2-num">02</span> 설치하기</h2>
+<p>Claude Code를 열고 아래 두 줄을 순서대로 입력하세요.</p>
+
+<p class="sub-title">실제로 이렇게 입력합니다</p>
+<div class="code">
+<span class="out">/plugin marketplace add lguuxe/uds-plugin</span>
+</div>
+
+<div class="code">
+<span class="out">/plugin install uds</span>
+</div>
+
+<p class="sub-title">Figma 인증하기</p>
+<p>설치가 끝나면 Figma 인증을 해야 합니다.</p>
+
+<div class="steps">
+  <div class="step"><span class="step-num">1.</span> Claude Code에서 <code>/plugin</code> 입력</div>
+  <div class="step"><span class="step-num">2.</span> <strong>installed</strong> 목록에서 uds 선택</div>
+  <div class="step"><span class="step-num">3.</span> <strong>authenticate</strong> 선택</div>
+  <div class="step"><span class="step-num">4.</span> Figma 로그인 화면이 뜨면 "허용" 클릭</div>
+  <div class="step"><span class="step-num">5.</span> 인증 완료 — 이후에는 다시 로그인할 필요 없습니다</div>
+</div>
+
+<div class="point"><strong>💡 포인트:</strong> 설치와 인증은 딱 한 번만 하면 됩니다. 이후에는 Claude Code를 열 때마다 자동으로 UDS 플러그인이 활성화됩니다.</div>
+
+<hr>
+
+<!-- ========== 03 ========== -->
+<h2><span class="h2-num">03</span> 핵심 기능 3가지</h2>
+<p>이 플러그인의 핵심 기능은 3가지입니다.</p>
+
+<table class="table">
+  <tr><th>기능</th><th>설명</th><th>커맨드 (선택)</th></tr>
+  <tr><td><strong>화면 생성</strong></td><td>자연어로 UDS 규격 화면을 Figma에 생성</td><td><code>/uds:generate-screen</code></td></tr>
+  <tr><td><strong>토큰 조회</strong></td><td>색상, 간격, 폰트 등 토큰 값 즉시 확인</td><td>자연어로 질문</td></tr>
+  <tr><td><strong>토큰 내보내기</strong></td><td>Figma 변수를 CSS 파일로 변환</td><td><code>/uds:export-tokens</code></td></tr>
+</table>
+
+<!-- 기능 1 -->
+<p class="sub-title">기능 1. 화면 생성 — "이런 화면 만들어줘"</p>
+<p>원하는 화면을 한국어로 설명하면 Claude가 UDS 패턴에 맞게 Figma에 만들어줍니다.</p>
+
+<p class="sub-title">실제로 이렇게 말했습니다</p>
+<div class="code">
+<span class="out">회원가입 폼 화면 만들어줘</span>
+</div>
+<div class="code">
+<span class="out">요금 대시보드 화면 만들어줘</span>
+</div>
+<div class="code">
+<span class="out">상품 목록 화면 만들어줘</span>
+</div>
+
+<p class="sub-title">Claude가 자동으로 하는 일</p>
+<div class="steps">
+  <div class="step"><span class="step-num">→</span> UDS 화면 패턴 카탈로그에서 가장 적합한 패턴 선택</div>
+  <div class="step"><span class="step-num">→</span> 컴포넌트 카탈로그에서 필요한 컴포넌트 배치</div>
+  <div class="step"><span class="step-num">→</span> 토큰(색상, 간격, 폰트 등) 자동 적용</div>
+  <div class="step"><span class="step-num">→</span> Figma에 결과물 생성 후 스크린샷으로 확인</div>
+</div>
+
+<div class="note">커맨드로도 사용 가능: <code>/uds:generate-screen 회원가입 폼</code></div>
+
+<!-- 기능 2 -->
+<p class="sub-title">기능 2. 토큰 조회 — "이 색상 뭐야?"</p>
+<p>작업 중 토큰 값이 궁금할 때, 자연어로 물어보세요.</p>
+
+<div class="code">
+<span class="out">CTA 버튼 배경색 토큰 알려줘</span>
+</div>
+<div class="code">
+<span class="out">모듈 사이 간격이 몇 px이야?</span>
+</div>
+<div class="code">
+<span class="out">카드 모서리 둥글기 값 알려줘</span>
+</div>
+
+<p class="sub-title">Claude가 자동으로 하는 일</p>
+<div class="steps">
+  <div class="step"><span class="step-num">→</span> UDS 토큰 체계에서 정확한 토큰명과 값을 찾아줌</div>
+  <div class="step"><span class="step-num">→</span> Light / Dark 모드 값 모두 안내</div>
+  <div class="step"><span class="step-num">→</span> 어떤 상황에 어떤 토큰을 써야 하는지 설명</div>
+</div>
+
+<!-- 기능 3 -->
+<p class="sub-title">기능 3. 토큰 내보내기 — "변수를 파일로 뽑아줘"</p>
+<p>Figma에 설정된 변수를 개발팀이 쓸 수 있는 파일로 변환합니다.</p>
+
+<div class="code">
+<span class="out">이 Figma 파일의 변수를 CSS로 내보내줘</span>
+</div>
+
+<div class="note">커맨드: <code>/uds:export-tokens [Figma 파일 URL]</code></div>
+
+<div class="point"><strong>💡 포인트:</strong> 커맨드를 외울 필요 없습니다. 한국어로 원하는 것을 말하면 Claude가 알아서 적절한 기능을 실행합니다.</div>
+
+<hr>
+
+<!-- ========== 04 ========== -->
+<h2><span class="h2-num">04</span> 따라하기 — 첫 화면 만들기</h2>
+<p>처음 사용한다면 이 순서대로 해보세요.</p>
+
+<p class="sub-title">1단계. Figma 파일 알려주기</p>
+<p>Claude Code를 열고 작업할 Figma 파일 URL을 알려줍니다.</p>
+<div class="code">
+<span class="out">이 Figma 파일에서 작업할게: https://www.figma.com/design/xxxxx</span>
+</div>
+
+<p class="sub-title">2단계. 원하는 화면 설명하기</p>
+<p>만들고 싶은 화면을 자연어로 설명합니다.</p>
+<div class="code">
+<span class="out">로그인 화면 만들어줘. 이메일 입력, 비밀번호 입력, 로그인 버튼이 있어야 해.</span>
+</div>
+
+<p class="sub-title">3단계. 결과 확인하기</p>
+<div class="steps">
+  <div class="step"><span class="step-num">→</span> Claude가 UDS 패턴(Simple Form)을 자동 선택</div>
+  <div class="step"><span class="step-num">→</span> [OS Bar] → [Header] → [Text Field] 이메일 → [Text Field] 비밀번호 → [CTA] 로그인 구조로 생성</div>
+  <div class="step"><span class="step-num">→</span> Figma 스크린샷으로 결과 보여줌</div>
+</div>
+
+<p class="sub-title">4단계. 수정 요청하기</p>
+<p>결과에서 바꾸고 싶은 부분이 있으면 자연어로 말합니다.</p>
+<div class="code">
+<span class="out">비밀번호 아래에 "비밀번호 찾기" 텍스트 버튼 추가해줘</span>
+</div>
+<div class="code">
+<span class="out">Header 타이틀을 "로그인"으로 바꿔줘</span>
+</div>
+
+<div class="point"><strong>💡 포인트:</strong> 한 번에 완벽한 결과가 안 나와도 괜찮습니다. 대화하듯이 수정 요청을 이어가면 됩니다.</div>
+
+<hr>
+
+<!-- ========== 05 ========== -->
+<h2><span class="h2-num">05</span> 자주 쓰는 요청 모음</h2>
+<p>복사해서 바로 사용할 수 있는 요청 예시입니다.</p>
+
+<p class="sub-title">화면 생성</p>
+<table class="table">
+  <tr><th style="width:50%">이렇게 말하면</th><th>만들어지는 화면</th></tr>
+  <tr><td>"회원가입 스텝 폼 만들어줘"</td><td>단계 표시 + 입력 필드 + "다음으로" CTA</td></tr>
+  <tr><td>"요금 대시보드 만들어줘"</td><td>금액 표시 + 타일 메뉴 + 청구서 카드</td></tr>
+  <tr><td>"상품 목록 화면 만들어줘"</td><td>필터 칩 + 정렬 + 상품 카드 리스트</td></tr>
+  <tr><td>"설정 화면 만들어줘"</td><td>토글 설정 리스트</td></tr>
+  <tr><td>"검색 화면 만들어줘"</td><td>검색바 + 최근/인기 검색어</td></tr>
+  <tr><td>"상품 상세 만들어줘"</td><td>이미지 + 상품 정보 + 고정 CTA</td></tr>
+  <tr><td>"바텀시트 만들어줘"</td><td>딤 배경 + 핸들 + 선택 옵션 + 버튼</td></tr>
+  <tr><td>"완료 화면 만들어줘"</td><td>체크 아이콘 + 완료 메시지 + 안내 카드</td></tr>
+  <tr><td>"빈 화면(Empty State) 만들어줘"</td><td>아이콘 + "~이 없어요" 안내 텍스트</td></tr>
+</table>
+
+<p class="sub-title">토큰 확인</p>
+<table class="table">
+  <tr><th style="width:50%">이렇게 물어보면</th><th>알려주는 정보</th></tr>
+  <tr><td>"브랜드 메인 색상 뭐야?"</td><td>container-brand-primary → #FA2993</td></tr>
+  <tr><td>"기본 텍스트 색상 알려줘"</td><td>text-base-primary → #1A1A1A</td></tr>
+  <tr><td>"본문 텍스트 사이즈 알려줘"</td><td>Body medium → 16px, line-height 1.5x</td></tr>
+  <tr><td>"카드 사이 간격"</td><td>gap-16 → 16px</td></tr>
+  <tr><td>"모듈 사이 간격"</td><td>layout-y-64 → 64px</td></tr>
+  <tr><td>"카드 모서리 둥글기"</td><td>radius-medium → 8px</td></tr>
+  <tr><td>"헤더 그림자 레벨"</td><td>Shadow level 2</td></tr>
+  <tr><td>"비활성 버튼 색상"</td><td>status-container-disabled</td></tr>
+</table>
+
+<p class="sub-title">수정 요청</p>
+<table class="table">
+  <tr><th>이렇게 말하면 됩니다</th></tr>
+  <tr><td>"Header를 center 정렬로 바꿔줘"</td></tr>
+  <tr><td>"CTA 버튼 텍스트를 '다음으로'로 변경해줘"</td></tr>
+  <tr><td>"모듈 하나 더 추가해줘, 안내 텍스트 넣어줘"</td></tr>
+  <tr><td>"배경을 frame-base-high로 바꿔줘"</td></tr>
+  <tr><td>"아이콘을 receipt로 교체해줘"</td></tr>
+  <tr><td>"다크 모드에서 어떻게 보이는지 확인해줘"</td></tr>
+</table>
+
+<hr>
+
+<!-- ========== 06 ========== -->
+<h2><span class="h2-num">06</span> 알아두면 좋은 UDS 규칙</h2>
+<p>Claude가 자동으로 적용하지만, 알아두면 결과물을 더 잘 이해할 수 있습니다.</p>
+
+<p class="sub-title">화면 기본 구조</p>
+<div class="visual-block">[OS Bar Top]             상태바 (54px)
+[Header]                 타이틀 영역 (56px)
+[Module 1]               첫 모듈 (위 여백 40px)
+[Module 2]               두 번째 모듈 (위 여백 64px)
+  ...
+          ↕ spacer 40px
+[CTA] 또는 [Bottom Nav]   하단 고정 영역</div>
+
+<p class="sub-title">모듈 구조</p>
+<div class="visual-block">[Module]  (너비 402px, 좌우 여백 20px)
+  ├─ [Module Header]      모듈 제목
+  │        ↕ 20px 간격
+  └─ [Module Contents]    실제 콘텐츠</div>
+
+<p class="sub-title">배경색</p>
+<table class="table">
+  <tr><th>배경</th><th>토큰</th><th>색상</th><th>언제 쓰나</th></tr>
+  <tr><td>밝은 배경</td><td>frame-base-low</td><td>#FCFCFC</td><td>폼, 상세, 설정 화면</td></tr>
+  <tr><td>강조 배경</td><td>frame-base-high</td><td>#F2F2F2</td><td>홈, 대시보드 (카드와 구분 필요할 때)</td></tr>
+</table>
+
+<div class="note">frame-base-high 위에 놓이는 카드는 <code>background-base-low</code> (#FCFCFC)를 사용하여 배경과 구분합니다.</div>
+
+<p class="sub-title">간격 규칙</p>
+<table class="table">
+  <tr><th>위치</th><th>값</th><th>설명</th></tr>
+  <tr><td>화면 좌우 마진</td><td>20px</td><td>각 모듈의 좌우 패딩으로 적용</td></tr>
+  <tr><td>첫 모듈 위 여백</td><td>40px</td><td>Header 바로 아래</td></tr>
+  <tr><td>모듈 사이 여백</td><td>64px</td><td>기본 모듈 간격</td></tr>
+  <tr><td>최대 모듈 여백</td><td>80px</td><td>청구서 등 강한 구분</td></tr>
+  <tr><td>CTA 위 여백</td><td>40px</td><td>마지막 모듈과 CTA 사이</td></tr>
+</table>
+
+<p class="sub-title">모서리 둥글기</p>
+<table class="table">
+  <tr><th>값</th><th>적용 대상</th></tr>
+  <tr><td>4px</td><td>버튼, 입력 필드</td></tr>
+  <tr><td>8px</td><td>카드, 다이얼로그</td></tr>
+  <tr><td>12px</td><td>바텀시트 (상단만)</td></tr>
+  <tr><td>9999px</td><td>칩, 태그, 세그먼트</td></tr>
+</table>
+
+<p class="sub-title">그림자 레벨</p>
+<table class="table">
+  <tr><th>레벨</th><th>적용 대상</th></tr>
+  <tr><td>Level 1</td><td>Menu, Tooltip</td></tr>
+  <tr><td>Level 2</td><td>Header, Bottom Navigation</td></tr>
+  <tr><td>Level 3</td><td>Dialog, BottomSheet, Snackbar</td></tr>
+</table>
+
+<p class="sub-title">사용하는 Figma 라이브러리 (4개)</p>
+<table class="table">
+  <tr><th>라이브러리</th><th>용도</th></tr>
+  <tr><td><strong>Core Component</strong></td><td>모든 UI 컴포넌트 (버튼, 카드, 입력 필드 등)</td></tr>
+  <tr><td><strong>Core Foundation</strong></td><td>색상, 타이포, 간격 토큰</td></tr>
+  <tr><td><strong>Core Icon Library</strong></td><td>모든 아이콘</td></tr>
+  <tr><td><strong>Core Illust Library</strong></td><td>일러스트레이션</td></tr>
+</table>
+
+<div class="note">Figma 파일에 이 4개 라이브러리가 연결되어 있어야 정상 동작합니다. Assets 패널에서 확인할 수 있습니다.</div>
+
+<hr>
+
+<!-- ========== 07 ========== -->
+<h2><span class="h2-num">07</span> 문제가 생겼을 때</h2>
+<p>자주 발생하는 상황과 해결 방법입니다.</p>
+
+<table class="table">
+  <tr><th style="width:35%">상황</th><th>해결 방법</th></tr>
+  <tr><td>Figma 인증 만료</td><td>Claude Code에서 다시 인증 요청이 뜹니다. "허용" 클릭</td></tr>
+  <tr><td>컴포넌트가 안 만들어짐</td><td>Figma 파일에 UDS Core Library가 연결되어 있는지 확인</td></tr>
+  <tr><td>원하는 결과가 아님</td><td>더 구체적으로 설명해보세요 — 어떤 컴포넌트, 몇 개, 어떤 구조인지</td></tr>
+  <tr><td>토큰 값이 다른 것 같음</td><td>"최신 토큰 확인해줘"라고 요청하면 현재 값을 조회합니다</td></tr>
+  <tr><td>플러그인이 동작 안 함</td><td>Claude Code를 재시작한 뒤 다시 시도해보세요</td></tr>
+</table>
+
+<div class="point"><strong>💡 포인트:</strong> 잘 안 될 때는 Claude에게 "뭐가 잘못됐는지 확인해줘"라고 말해보세요. Claude가 현재 상태를 진단해줍니다.</div>
+
+<hr>
+
+<div class="summary">
+  <p><strong>정리</strong></p>
+  <ul>
+    <li><strong>설치:</strong> Claude Code에서 두 줄 입력 → Figma 인증 → 끝</li>
+    <li><strong>사용:</strong> 한국어로 원하는 화면을 설명하면 UDS 규칙에 맞게 생성</li>
+    <li><strong>토큰:</strong> 색상, 간격, 폰트 등 궁금한 건 바로 물어보기</li>
+    <li><strong>수정:</strong> 결과가 마음에 안 들면 대화하듯 수정 요청</li>
+    <li><strong>커맨드를 외울 필요 없습니다.</strong> 자연어로 말하면 됩니다.</li>
+  </ul>
+</div>
+
+<div class="footer">Claude Code Series</div>
+
+</div>
+</body>
+</html>
